@@ -1,0 +1,77 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: #87ceeb;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #fff; user-select: none;
+}
+#juego, #juego canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+[hidden] { display: none !important; }
+
+/* ---------- Interfaz del juego ---------- */
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#ayuda { position: absolute; top: 10px; left: 14px; font-size: 13px; opacity: .85;
+  text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+#posicion { position: absolute; top: 10px; right: 14px; font-size: 13px; opacity: .85;
+  text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+#bajo-agua { position: fixed; inset: 0; background: rgba(20, 60, 140, .35); pointer-events: none; }
+#rotulo-red { position: absolute; top: 30px; left: 14px; font-size: 13px; color: #ffe680;
+  text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+#mensaje { position: absolute; top: 9%; left: 0; right: 0; text-align: center; font-size: 22px;
+  text-shadow: 0 2px 4px rgba(0,0,0,.6); opacity: 0; transition: opacity .25s; }
+#mensaje.visible { opacity: 1; }
+#mira { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  background: #fff; border-radius: 50%; box-shadow: 0 0 2px rgba(0,0,0,.8); }
+#barra { position: absolute; bottom: 18px; left: 0; right: 0; display: flex; flex-direction: column;
+  align-items: center; gap: 6px; }
+#nombre-bloque { font-size: 16px; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+#casillas { display: flex; gap: 6px; }
+.casilla { position: relative; width: 48px; height: 48px; padding: 6px; background: rgba(0,0,0,.55);
+  border: 3px solid transparent; border-radius: 4px; }
+.casilla.elegida { border-color: #fff; }
+.casilla div { width: 100%; height: 100%; background-size: cover; image-rendering: pixelated; border-radius: 2px; }
+.casilla span { position: absolute; top: 1px; left: 4px; font-size: 11px; text-shadow: 0 1px 2px #000; }
+body.en-menu #mira, body.en-menu #barra { display: none; }
+
+/* ---------- Capas: inicio y menú ---------- */
+.capa { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.45); }
+.tarjeta, .panel { background: rgba(20,23,28,.92); border-radius: 8px; padding: 28px 40px;
+  width: min(560px, 92vw); text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+.tarjeta h1 { font-size: 46px; letter-spacing: 4px; margin: 6px 0 4px; }
+.panel h2 { font-size: 26px; font-weight: 500; margin: 4px 0 20px; letter-spacing: 1px; }
+.panel section { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.panel p { margin: 4px 0; line-height: 1.4; }
+.nota { font-size: 13px; opacity: .7; }
+.error { color: #ffb3a0; min-height: 1.3em; font-size: 14px; }
+
+.boton { width: 300px; padding: 11px 0; border: 0; border-radius: 5px; background: #3c6e47;
+  color: #fff; font-size: 16px; cursor: pointer; font-family: inherit; }
+.boton:hover:not(:disabled) { background: #4b8558; }
+.boton:active:not(:disabled) { background: #315a3a; }
+.boton.pequeno { width: 180px; }
+.boton.grande { width: 320px; padding: 14px 0; font-size: 18px; margin: 14px 0 10px; }
+.boton.peligro { background: #a8452f; }
+.boton.peligro:hover:not(:disabled) { background: #bf5640; }
+.boton.gris, .boton:disabled { background: #555a60; }
+.boton:disabled { cursor: default; opacity: .8; }
+section .boton.pequeno[data-accion="atras"] { margin-top: 14px; }
+
+.controles { border-collapse: collapse; font-size: 15px; }
+.controles td { padding: 4px 14px; text-align: left; }
+.controles td:first-child { font-family: ui-monospace, Menlo, monospace; color: #ffe680; white-space: nowrap; }
+
+#ranuras { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.ranura { display: flex; align-items: center; gap: 10px; text-align: left; }
+.ranura .info { flex: 1; font-size: 15px; line-height: 1.35; }
+.ranura .info small { opacity: .7; }
+.ranura .boton { width: 120px; padding: 9px 0; font-size: 14px; }
+
+.codigo { font-family: ui-monospace, Menlo, monospace; font-size: 46px; color: #ffe680;
+  letter-spacing: 4px; min-height: 0; }
+.codigo:empty { display: none; }
+#f-unirse { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#campo-codigo { width: 240px; padding: 10px; font-size: 26px; text-align: center; letter-spacing: 3px;
+  font-family: ui-monospace, Menlo, monospace; text-transform: uppercase; border-radius: 5px;
+  border: 2px solid #3c6e47; background: #0d0f12; color: #fff; outline: none; user-select: text; }
+#campo-codigo:focus { border-color: #6fbf7f; }
+#campo-codigo:disabled { opacity: .5; }

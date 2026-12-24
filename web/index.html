@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monicraft</title>
+  <meta name="description" content="Construye con bloques, solo o con amigos, directamente en el navegador.">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div id="juego"></div>
+  <div id="bajo-agua" hidden></div>
+
+  <!-- Interfaz durante el juego -->
+  <div id="hud">
+    <div id="ayuda">Clic izq: quitar · Clic der: poner · 1-8: bloque · Shift: agacharse · Espacio en el agua: nadar · Esc: menú</div>
+    <div id="posicion"></div>
+    <div id="rotulo-red"></div>
+    <div id="mensaje"></div>
+    <div id="mira"></div>
+    <div id="barra">
+      <div id="nombre-bloque"></div>
+      <div id="casillas"></div>
+    </div>
+  </div>
+
+  <!-- Pantalla de inicio / "haz clic para seguir" -->
+  <div id="inicio" class="capa">
+    <div class="tarjeta">
+      <h1>MONICRAFT</h1>
+      <p id="inicio-texto">Construye lo que quieras, solo o con amigos.</p>
+      <button id="b-jugar" class="boton grande">Haz clic para jugar</button>
+      <p class="nota">W A S D moverse · Ratón mirar · Espacio saltar · Esc menú</p>
+      <p class="nota" id="aviso-movil" hidden>Necesitas un ordenador con teclado y ratón.</p>
+    </div>
+  </div>
+
+  <!-- Menú de pausa (Esc) -->
+  <div id="menu" class="capa" hidden>
+    <div class="panel">
+      <section data-panel="principal">
+        <h2>PAUSA</h2>
+        <button class="boton" data-accion="volver">Volver al juego</button>
+        <button class="boton" data-ir="controles">Controles</button>
+        <button class="boton" data-ir="mundos">Mundos guardados</button>
+        <button class="boton" data-ir="lan">Abrir mundo en LAN</button>
+        <button class="boton" data-ir="unirse">Acceder a multijugador</button>
+      </section>
+
+      <section data-panel="controles" hidden>
+        <h2>CONTROLES</h2>
+        <table class="controles">
+          <tr><td>W A S D</td><td>moverse</td></tr>
+          <tr><td>Ratón</td><td>mirar</td></tr>
+          <tr><td>Espacio</td><td>saltar / nadar hacia arriba</td></tr>
+          <tr><td>Shift</td><td>agacharse (no te caes por los bordes)</td></tr>
+          <tr><td>Clic izquierdo</td><td>quitar bloque</td></tr>
+          <tr><td>Clic derecho</td><td>poner bloque</td></tr>
+          <tr><td>1 - 8 / rueda</td><td>elegir bloque</td></tr>
+          <tr><td>R dos veces</td><td>mundo nuevo (anfitrión)</td></tr>
+          <tr><td colspan="2" class="nota">El mundo mide 1000 × 1000 bloques y 40 de alto. La capa del fondo no se puede romper.</td></tr>
+          <tr><td>Esc</td><td>menú</td></tr>
+        </table>
+        <button class="boton pequeno" data-accion="atras">Atrás</button>
+      </section>
+
+      <section data-panel="mundos" hidden>
+        <h2>MUNDOS GUARDADOS</h2>
+        <div id="ranuras"></div>
+        <p class="nota">Los mundos se guardan en este navegador.</p>
+        <button class="boton pequeno" data-accion="atras">Atrás</button>
+      </section>
+
+      <section data-panel="lan" hidden>
+        <h2>ABRIR MUNDO EN LAN</h2>
+        <p id="lan-info"></p>
+        <div id="lan-codigo" class="codigo"></div>
+        <button id="b-copiar" class="boton pequeno gris" hidden>Copiar código</button>
+        <p id="lan-detalle" class="nota"></p>
+        <button id="b-abrir" class="boton">ABRIR</button>
+        <button class="boton pequeno" data-accion="atras">Atrás</button>
+      </section>
+
+      <section data-panel="unirse" hidden>
+        <h2>ACCEDER A MULTIJUGADOR</h2>
+        <p id="unirse-info"></p>
+        <form id="f-unirse" autocomplete="off">
+          <input id="campo-codigo" maxlength="9" spellcheck="false" placeholder="ABC-123" aria-label="Código de la partida">
+          <button id="b-unirse" class="boton" type="submit">Unirse</button>
+        </form>
+        <p id="unirse-estado" class="error"></p>
+        <button class="boton pequeno" data-accion="atras">Atrás</button>
+      </section>
+    </div>
+  </div>
+
+  <script src="vendor/peerjs.min.js"></script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

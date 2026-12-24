@@ -1,0 +1,9 @@
+# Secretos: nunca al repositorio
+.env
+.env.*
+
+# Entorno y herramientas locales
+.venv/
+__pycache__/
+.vercel/
+.DS_Store
